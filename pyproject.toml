@@ -1,0 +1,16 @@
+[project]
+name = "amazon-price-prediction"
+version = "0.1.0"
+description = "Predict a product's price from its description (LLM Engineering, week 6)"
+requires-python = ">=3.11"
+dependencies = [
+    "huggingface_hub>=0.24",
+    "datasets>=3.0",
+    "python-dotenv",
+    "pydantic>=2",
+    "numpy",
+    "matplotlib",
+    "tqdm",
+    "ipykernel",
+    "ipywidgets",
+]
