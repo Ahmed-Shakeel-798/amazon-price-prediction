@@ -15,7 +15,7 @@ Open `day1.ipynb` and select the `.venv` kernel.
 ## Day 1: Data Curation (lab roadmap)
 
 - [x] Lab 0: Project setup
-- [ ] Lab 1: Meet the raw data (`pricer/raw.py`)
+- [x] Lab 1: Meet the raw data (`pricer/raw.py`)
 - [ ] Lab 2: `Item` data model
 - [ ] Lab 3: Parser: price filter, text scrubbing, weight
 - [ ] Lab 4: Explore distributions
