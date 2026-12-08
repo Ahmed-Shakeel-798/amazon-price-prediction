@@ -16,7 +16,7 @@ Open `day1.ipynb` and select the `.venv` kernel.
 
 - [x] Lab 0: Project setup
 - [x] Lab 1: Meet the raw data (`pricer/raw.py`)
-- [ ] Lab 2: `Item` data model
+- [x] Lab 2: `Item` data model
 - [ ] Lab 3: Parser: price filter, text scrubbing, weight
 - [ ] Lab 4: Explore distributions
 - [ ] Lab 5: Loading all categories in parallel
