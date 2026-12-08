@@ -43,9 +43,9 @@ def download(category: str) -> Path:
 
 def iter_raw(category: str, limit: int | None = None) -> Iterator[dict]:
     """Yield raw product dicts from the downloaded file, one line at a time."""
-    path = download(category)
-    with open(path, encoding="utf-8") as f:
+    path = download(category) # downloads the whole file actually.
+    with open(path, encoding="utf-8") as f: # opens the local file
         for i, line in enumerate(f):
-            if limit is not None and i >= limit:
+            if limit is not None and i >= limit: # stop the read early
                 break
-            yield json.loads(line)
+            yield json.loads(line) # hand back one product, returns a dict
