@@ -11,7 +11,7 @@ from pricer.items import Item
 
 MIN_PRICE = 0.5          # below this: junk, placeholders
 MAX_PRICE = 999.49       # above this: rare outliers that dominate the error (Lab 1, ex. 3)
-MIN_CHARS = 300          # too little text = nothing for a model to learn from
+MIN_CHARS = 600          # too little text = nothing for a model to learn from
 MAX_TEXT_EACH = 3000     # cap on description / features individually
 MAX_TEXT_TOTAL = 4000    # cap on the whole text
 
@@ -22,6 +22,10 @@ REMOVALS = [
     "Batteries Included?",
     "Batteries Required?",
     "Item model number",
+    "Date First Available",              # in almost every item, says nothing about the product
+    "Is Discontinued By Manufacturer",
+    "Domestic Shipping",                 # shipping boilerplate
+    "International Shipping",
 ]
 
 # A "word" of 7+ chars, only A-Z/0-9, containing at least one letter AND one digit.
