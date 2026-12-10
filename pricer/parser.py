@@ -11,7 +11,7 @@ from pricer.items import Item
 
 MIN_PRICE = 0.5          # below this: junk, placeholders
 MAX_PRICE = 999.49       # above this: rare outliers that dominate the error (Lab 1, ex. 3)
-MIN_CHARS = 600          # too little text = nothing for a model to learn from
+MIN_CHARS = 300          # too little text = nothing for a model to learn from
 MAX_TEXT_EACH = 3000     # cap on description / features individually
 MAX_TEXT_TOTAL = 4000    # cap on the whole text
 
@@ -56,11 +56,8 @@ def scrub(title, description, features, details) -> str:
     return result.strip()[:MAX_TEXT_TOTAL]
 
 
-def get_weight(details) -> float:
-    """Item weight in pounds from e.g. '3 ounces' or '1.2 Kilograms'. 0 if unknown."""
-    weight_str = details.get("Item Weight")
-    if not weight_str:
-        return 0
+def weight_from_text(weight_str: str) -> float:
+    """'3 ounces' / '1.2 Kilograms' / '50 Hundredths Pounds' -> pounds. 0 if unreadable."""
     parts = weight_str.lower().split()
     try:
         amount = float(parts[0].replace(",", ""))
@@ -70,6 +67,21 @@ def get_weight(details) -> float:
         return amount / 100
     unit = parts[1] if len(parts) > 1 else ""
     return amount * WEIGHT_UNITS_TO_POUNDS.get(unit, 0)
+
+
+def get_weight(details) -> float:
+    """Item weight in pounds. Try 'Item Weight' first, then the part after ';' in the dimensions."""
+    if details.get("Item Weight"):
+        weight = weight_from_text(details["Item Weight"])
+        if weight:
+            return weight
+    for key in ("Package Dimensions", "Product Dimensions"):
+        dims = details.get(key, "")
+        if ";" in dims:                                   # "18 x 16 x 13.5 inches; 26.5 Pounds"
+            weight = weight_from_text(dims.split(";")[-1])  # -> " 26.5 Pounds"
+            if weight:
+                return weight
+    return 0
 
 
 def parse(datapoint: dict, category: str) -> Item | None:
