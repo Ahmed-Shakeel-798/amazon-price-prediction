@@ -19,7 +19,7 @@ Open `day1.ipynb` and select the `.venv` kernel.
 - [x] Lab 2: `Item` data model
 - [x] Lab 3: Parser: price filter, text scrubbing, weight
 - [x] Lab 4: Explore distributions
-- [ ] Lab 5: Loading all categories in parallel
+- [x] Lab 5: Loading all categories in parallel
 - [ ] Lab 6: Deduplication
 - [ ] Lab 7: Weighted sampling to balance prices and categories
 - [ ] Lab 8: Train/val/test split and push to the HF Hub
