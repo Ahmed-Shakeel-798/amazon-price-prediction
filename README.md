@@ -21,5 +21,24 @@ Open `day1.ipynb` and select the `.venv` kernel.
 - [x] Lab 4: Explore distributions
 - [x] Lab 5: Loading all categories in parallel
 - [x] Lab 6: Deduplication
-- [ ] Lab 7: Weighted sampling to balance prices and categories
-- [ ] Lab 8: Train/val/test split and push to the HF Hub
+- [x] Lab 7: Weighted sampling to balance prices and categories
+- [x] Lab 8: Train/val/test split and push to the HF Hub
+
+## The curated dataset
+
+Private on the Hugging Face Hub (needs `HF_TOKEN` in `.env`):
+
+| Dataset | train | validation | test | test_real |
+|---|---|---|---|---|
+| `Ahmed-Shakeel-798/items_raw_full` | 800,000 | 10,000 | 10,000 | 10,000 |
+| `Ahmed-Shakeel-798/items_raw_lite` | 20,000 | 1,000 | 1,000 | 1,000 |
+
+`test` comes from the price-rebalanced sample; `test_real` is a random set of real Amazon items
+(natural prices), held out before sampling.
+
+```python
+from pricer.items import Item
+train, val, test = Item.from_hub("Ahmed-Shakeel-798/items_raw_lite")
+```
+
+The `scripts/` re-create the dataset from scratch (25 GB download): `load_all` → `dedup` → `sample` → `push`.
