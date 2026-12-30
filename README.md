@@ -7,7 +7,7 @@ predict a product's price from its text description.
 
 ```bash
 uv sync
-cp .env.example .env   # add HF_TOKEN (only needed when pushing to the Hub)
+cp .env.example .env   # add HF_TOKEN (and GROQ_API_KEY for Day 2)
 ```
 
 Open `day1.ipynb` and select the `.venv` kernel.
@@ -23,6 +23,11 @@ Open `day1.ipynb` and select the `.venv` kernel.
 - [x] Lab 6: Deduplication
 - [x] Lab 7: Weighted sampling to balance prices and categories
 - [x] Lab 8: Train/val/test split and push to the HF Hub
+
+## Day 2: Data Pre-processing
+
+`day2.ipynb`: an LLM (on Groq) rewrites each product into a short, consistent summary.
+`scripts/summarize.py` does the whole lite dataset as a batch job.
 
 ## The curated dataset
 
