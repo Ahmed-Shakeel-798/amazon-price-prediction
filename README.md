@@ -29,6 +29,17 @@ Open `day1.ipynb` and select the `.venv` kernel.
 `day2.ipynb`: a local LLM (Ollama, `ollama pull gemma3:1b`) rewrites a few products into short,
 consistent summaries. For later days, use the instructor's ready-made `ed-donner/items_lite`.
 
+## Day 3: Evaluation and baselines
+
+`day3.ipynb`: scores four simple models on the same 1,000 test products (average dollar error).
+
+| Model | Off by |
+|---|---|
+| Always guess the average | $108.47 |
+| Weight and text length | $94.14 |
+| Words + linear regression | $86.10 |
+| Words + random forest (5,000 training items) | $78.63 |
+
 ## The curated dataset
 
 Private on the Hugging Face Hub (needs `HF_TOKEN` in `.env`):
