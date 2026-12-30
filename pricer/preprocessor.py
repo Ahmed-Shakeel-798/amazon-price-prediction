@@ -3,9 +3,15 @@ Rewrite a messy product description into a short, consistent summary with an LLM
 
 The same prompt is used to prepare the training data AND, later, on any new product we
 want to price. A model only works well on text shaped like the text it learned from.
+
+The LLM runs on your own machine with Ollama: free, no API key, works offline.
 """
 
-MODEL = "openai/gpt-oss-20b"  # open-weights model, hosted by Groq: nothing to download
+import json
+from urllib.request import Request, urlopen
+
+MODEL = "gemma3:1b"  # about 800 MB; any model shown by `ollama list` also works
+URL = "http://localhost:11434/api/chat"
 
 SYSTEM_PROMPT = """Create a concise description of a product. Respond only in this format. Do not include part numbers.
 Title: Rewritten short precise title
@@ -15,20 +21,18 @@ Description: 1 sentence description
 Details: 1 sentence on features"""
 
 
-def request_body(text: str) -> dict:
-    """One rewrite request. Live calls and batch jobs both send exactly this."""
-    return {
-        "model": MODEL,
+def summarize(text: str, model: str = MODEL) -> tuple[str, float]:
+    """Rewrite one product. Returns (summary, seconds taken)."""
+    body = {
+        "model": model,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": text},
         ],
-        "reasoning_effort": "low",  # summarising needs little thinking, and thinking is billed
+        "stream": False,
+        "options": {"temperature": 0.2},  # low: stick to the facts
     }
-
-
-def summarize(client, text: str) -> tuple[str, int, int]:
-    """Rewrite one product now. Returns (summary, input tokens, output tokens)."""
-    response = client.chat.completions.create(**request_body(text))
-    usage = response.usage
-    return response.choices[0].message.content, usage.prompt_tokens, usage.completion_tokens
+    request = Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    with urlopen(request, timeout=600) as response:
+        reply = json.load(response)
+    return reply["message"]["content"], reply.get("total_duration", 0) / 1e9

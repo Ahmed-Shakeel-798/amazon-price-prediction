@@ -7,7 +7,7 @@ predict a product's price from its text description.
 
 ```bash
 uv sync
-cp .env.example .env   # add HF_TOKEN (and GROQ_API_KEY for Day 2)
+cp .env.example .env   # add HF_TOKEN (only needed for your private datasets)
 ```
 
 Open `day1.ipynb` and select the `.venv` kernel.
@@ -26,8 +26,8 @@ Open `day1.ipynb` and select the `.venv` kernel.
 
 ## Day 2: Data Pre-processing
 
-`day2.ipynb`: an LLM (on Groq) rewrites each product into a short, consistent summary.
-`scripts/summarize.py` does the whole lite dataset as a batch job.
+`day2.ipynb`: a local LLM (Ollama, `ollama pull gemma3:1b`) rewrites a few products into short,
+consistent summaries. For later days, use the instructor's ready-made `ed-donner/items_lite`.
 
 ## The curated dataset
 
